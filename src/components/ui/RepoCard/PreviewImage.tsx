@@ -3,7 +3,7 @@ export default function PreviewImage({ link, repo }: { link: string; repo: strin
       const match = githubUrl.match(/github\.com\/([^/]+)\/([^/]+)/);
       if (!match) return "/assets/defaultCardPreview.webp";
       const [, username, repoName] = match;
-      return `https://cdn.statically.io/gh/${username}/${repoName}/main/preview.gif`;
+      return `https://cdn.statically.io/gh/${username}/${repoName}@main/preview.gif`;
     };
   
     return (
