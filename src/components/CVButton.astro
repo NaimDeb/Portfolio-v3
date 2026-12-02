@@ -1,16 +1,41 @@
 ---
+import Icon from "./ui/Icon/Icon.astro";
 ---
 
-<!-- Sticky button at the bottom that likns to download My CV -->
+<!-- Sticky button at the bottom that links to download my CV -->
 
-<a href="/assets/cv.pdf" download aria-label="CV"
- class="fixed right-8 bottom-8 z-50 w-fit flex justify-center items-center p-4 font-2xl text-background bg-primary rounded-full perfect-shadow " data-astro-cid-bbe6dxrz="">
-    CV
-    <div class="z-[-1] bg-gradient-to-b from-secondary via-primary to-primary absolute w-[calc(100%-4px)] h-[calc(100%-4px)] rounded-full border-t-2 border-secondary"></div>
+<a
+  href="/assets/cv.pdf"
+  download
+  aria-label="Télécharger mon CV"
+  class="cv-button fixed right-6 bottom-6 sm:right-8 sm:bottom-8 z-50 w-fit flex justify-center items-center gap-2 px-6 py-4 sm:px-8 sm:py-5 text-xl sm:text-2xl font-bold text-background bg-primary rounded-full perfect-shadow transition-transform duration-200 hover:scale-110 active:scale-95"
+>
+  <Icon icon="download" size="1.25em" />
+  CV
+  <div
+    class="z-[-1] bg-gradient-to-b from-secondary via-primary to-primary absolute w-[calc(100%-4px)] h-[calc(100%-4px)] rounded-full border-t-2 border-secondary"
+  >
+  </div>
 </a>
 
-
-
+<style>
+  @keyframes cvBounce {
+    0%, 80%, 86%, 92%, 100% { translate: 0 0; animation-timing-function: ease-out; }
+    83%, 89% { translate: 0 -8px; animation-timing-function: ease-in; }
+  }
+  .cv-button {
+    animation: cvBounce 4s linear 1.5s infinite;
+  }
+  .cv-button:hover,
+  .cv-button:focus-visible {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cv-button {
+      animation: none;
+    }
+  }
+</style>
 
 <!-- <svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="0" width="0" aria-hidden="true">
     <defs>
