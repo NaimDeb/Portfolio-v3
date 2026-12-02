@@ -49,7 +49,7 @@ export default function RepoCard({
     const w = window.innerWidth * 0.5;
     const halfH = (w * 9) / 16 / 2;
     const flip = e.clientX + w + 20 > window.innerWidth;
-      setMousePos({
+    setMousePos({
       x: e.clientX + (flip ? -1 : 1) * (w / 2 + 20),
       y: Math.min(Math.max(e.clientY, halfH + 8), window.innerHeight - halfH - 8),
     });
@@ -124,7 +124,7 @@ export default function RepoCard({
 
       {/* Hover preview - only visible on desktop */}
       <div
-        className="fixed w-96 h-56 pointer-events-none rounded-lg overflow-hidden bg-black/80 backdrop-blur-sm transition-opacity duration-300 z-50 transform -translate-x-1/2 -translate-y-1/2 border border-gray-500/30 max-sm:hidden"
+        className="fixed w-[50vw] aspect-video pointer-events-none rounded-lg overflow-hidden bg-black/80 backdrop-blur-sm transition-opacity duration-300 z-50 transform -translate-x-1/2 -translate-y-1/2 border border-gray-500/30 [@media(hover:none)]:hidden"
         style={{
           opacity: isHovering ? 1 : 0,
           left: `${mousePos.x}px`,
