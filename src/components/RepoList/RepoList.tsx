@@ -6,6 +6,8 @@ import CardSkeleton from "../ui/CardSkeleton";
 type PinnedRepos = {
   author: string;
   name: string;
+  repo: string;
+  link: string;
   description: string;
   image: string;
   language: string;
