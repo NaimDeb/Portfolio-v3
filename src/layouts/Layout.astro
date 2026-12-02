@@ -1,17 +1,8 @@
 ---
 import { SEO } from "astro-seo";
 
-import AnalyticsConsent from "@/components/AnalyticsConsent.astro";
-
 interface Props {
   title: string;
-}
-
-declare global {
-  interface Window {
-    
-    ANALYTICS_ENABLED: boolean
-  }
 }
 
 const { title } = Astro.props;
@@ -22,10 +13,6 @@ const { title } = Astro.props;
   
   <head>
 
-    <script>
-      window.ANALYTICS_ENABLED = localStorage.getItem('analytics-preference') === 'true';
-    </script>
-    
     <SEO
       title="Naim Debard - Portfolio"
       description="This is the portfolio of Naim Debard, a junior web Developer."
@@ -74,7 +61,12 @@ const { title } = Astro.props;
     class="relative flex flex-col w-full min-h-dvh justify-center items-center bg-background"
   >
     <slot />
-    <AnalyticsConsent/>
+    <script>
+      import { inject } from "@vercel/analytics";
+      import { injectSpeedInsights } from "@vercel/speed-insights";
+      inject();
+      injectSpeedInsights();
+    </script>
   </body>
 </html>
 
