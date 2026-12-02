@@ -4,7 +4,7 @@ import ThemeToggle from "./ThemeToggle.astro";
 
 /** Main menu items */
 const textLinks: { label: string; href: string }[] = [
-  { label: "Home", href: "#" },
+  { label: "Accueil", href: "#" },
   { label: "Projets", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
@@ -28,9 +28,8 @@ const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
     <a
       href="/"
       class="flex items-center gap-2 leading-[1.1] text-gray  no-underline sm:text-[var(--text-lg)] transition-all"
-      aria-label="Home"
     >
-      <img src="/cat.svg" alt="logo" class="dark:invert">
+      <img src="/cat.svg" alt="" class="dark:invert">
       Naim Debard
     </a>
 
@@ -38,8 +37,8 @@ const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
     <menu-button>
       <template>
         <button
-          class="relative flex border-0 rounded-full p-2 text-[1.5rem] text-[var(--gray-300)] bg-[radial-gradient(var(--gray-900),var(--gray-800)_150%)]
-          sm:hidden dark:text-gray-900 dark:bg-[radial-gradient(var(--gray-0),var(--gray-100)_150%)]"
+          class="relative flex border-0 rounded-full p-2 text-[1.5rem] text-gray-300 bg-gray-900
+          sm:hidden dark:text-gray-900 dark:bg-gray-100"
           aria-expanded="false"
         >
           <span class="sr-only">Menu</span>
@@ -49,27 +48,17 @@ const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
     </menu-button>
   </div>
 
-  <div id="menu-content" class="absolute left-0 right-0 sm:contents">
+  <div id="menu-content" class="absolute left-3 right-3 top-full mt-2 overflow-hidden rounded-2xl border border-white/10 bg-foreground shadow-xl sm:contents">
     <!-- Hamburger menu onclick nav -->
     <ul
-      class="m-0 flex flex-col gap-4 text-[var(--text-md)] leading-[1.2] list-none p-8 bg-foreground border-b border-[var(--gray-800)]
+      class="m-0 flex flex-col gap-4 text-[var(--text-md)] leading-[1.2] list-none p-5 bg-foreground max-sm:border-b max-sm:border-white/10
     sm:relative sm:flex-row sm:gap-2 sm:text-[var(--text-sm)] sm:rounded-full sm:border-0 sm:p-2 sm:backdrop-blur-md sm:shadow-[var(--shadow-md)]"
     >
       {
         textLinks.map(({ label, href }) => (
           <li>
             <a
-              aria-current={Astro.url.pathname === href}
-              class:list={[
-                "inline-block text-[var(--gray-300)] no-underline transition-colors duration-[var(--theme-transition)] sm:px-4 sm:py-2 sm:rounded-full",
-                {
-                  active:
-                    Astro.url.pathname === href ||
-                    Astro.url.pathname.startsWith(href),
-                  hover:
-                    "hover:text-[var(--gray-100)] hover:bg-[var(--accent-subtle-overlay)]",
-                },
-              ]}
+              class="inline-block max-sm:w-full max-sm:px-3 max-sm:py-2 max-sm:rounded-lg text-gray-300 no-underline transition-colors sm:px-4 sm:py-2 sm:rounded-full hover:text-gray-100 hover:bg-white/10"
               href={href}
             >
               {label}
@@ -81,8 +70,8 @@ const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
 
     <!-- Bottom part of Hamburger menu onclick nav -->
     <div
-      class="flex justify-between gap-3 p-6 bg-foreground rounded-b-lg shadow-[var(--shadow-lg)]
-    sm:justify-self-end sm:items-center sm:p-0 sm:bg-transparent sm:shadow-none"
+      class="flex justify-between items-center gap-3 p-4
+    sm:justify-self-end sm:p-0"
     >
       <!-- Boutons socials -->
       <div
@@ -92,7 +81,7 @@ const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
           iconLinks.map(({ href, icon, label }) => (
             <a
               href={href}
-              class="flex p-[var(--icon-padding)] dark:invert no-underline text-slate-100 md:text-black transition-colors duration-[var(--theme-transition)] text-[1.8rem] 
+              class="flex p-[var(--icon-padding)] lg:dark:invert no-underline text-slate-100 lg:text-black transition-colors duration-[var(--theme-transition)] text-[1.8rem] 
             hover:text-primary focus:text-[var(--accent-text-over) hover:scale-125 transition-all duration-800 ease-in-out"
               target="_blank"
               title={label}
@@ -161,11 +150,11 @@ const iconLinks: { label: string; href: string; icon: IconProps["icon"] }[] = [
       if (window.scrollY > 900) {
   
         htmlclasses.contains("dark") ?  null : navtext.classList.add("invert");
-        htmlclasses.contains("dark") ?  null : socials.classList.add("invert");
+        htmlclasses.contains("dark") ?  null : socials.classList.add("lg:invert");
 
       } else {
         htmlclasses.contains("dark") ?  null : navtext.classList.remove("invert");
-        htmlclasses.contains("dark") ?  null : socials.classList.remove("invert");
+        htmlclasses.contains("dark") ?  null : socials.classList.remove("lg:invert");
 
       }
     });
