@@ -3,59 +3,60 @@ import { SEO } from "astro-seo";
 
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Portfolio de Naim Debard, développeur web full-stack junior à la recherche d'un emploi dès janvier 2027.",
+} = Astro.props;
+
+// Absolute URLs only work once `site` is set in astro.config.mjs.
+const origin = Astro.site?.origin;
+const abs = (path: string) => (origin ? new URL(path, origin).href : path);
+const canonical = origin ? new URL(Astro.url.pathname, origin).href : undefined;
 ---
 
+
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   
   <head>
-
     <SEO
-      title="Naim Debard - Portfolio"
-      description="This is the portfolio of Naim Debard, a junior web Developer."
+      title={title}
+      description={description}
+      canonical={canonical}
       openGraph={{
         basic: {
-          title: "Naim Debard - Portfolio",
+          title,
           type: "website",
-          image: "/preview.webp",
+          image: abs("/preview.webp"),
+          url: canonical,
+        },
+        optional: {
+          description,
+          locale: "fr_FR",
+          siteName: "Naim Debard",
         },
       }}
       extend={{
-        // extending the default meta tags
         meta: [
-          {
-            name: "twitter:image",
-            content: "/preview.webp",
-          },
-          {
-            name: "twitter:title",
-            content: "Naim Debard - Portfolio",
-          },
-          { name: "twitter:description", content: "Portfolio of Naim Debard, Junior Web Developer" },
-          {
-            name: "twitter:card",
-            content: "summary_large_image",
-          },
+          { name: "twitter:image", content: abs("/preview.webp") },
+          { name: "twitter:title", content: title },
+          { name: "twitter:description", content: description },
+          { name: "twitter:card", content: "summary_large_image" },
           {
             name: "twitter:image:alt",
-            content: "Naim Debard's Portfolio preview image",
+            content: "Aperçu du portfolio de Naim Debard",
           },
         ],
       }}
     />
 
     <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="This is the portfolio of Naim Debard, a junior Web Developer, using an Astro portfolio template."
-    />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
   </head>
   <body
     class="relative flex flex-col w-full min-h-dvh justify-center items-center bg-background"
