@@ -4,9 +4,8 @@ import Alert from "../ui/Alert";
 import CardSkeleton from "../ui/CardSkeleton";
 
 type PinnedRepos = {
-  owner: string;
-  repo: string;
-  link: string;
+  author: string;
+  name: string;
   description: string;
   image: string;
   language: string;
@@ -25,7 +24,7 @@ export default function RepoList() {
       const fetchRepos = async () => {
         try {
           const response = await fetch(
-            "https://gh-pinned-repos-tsj7ta5xfhep.deno.dev/?username=NaimDeb"
+            "https://pinned.berrysauce.dev/get/NaimDeb"
           );
           if (!response.ok) {
             throw new Error("Network response was not ok");
@@ -34,7 +33,13 @@ export default function RepoList() {
           if (data.length === 0) {
             throw new Error("No pinned repos found");
           }
-          setRepos(data);
+          setRepos(
+            data.map((r: any) => ({
+              ...r,
+              repo: r.name,
+              link: `https://github.com/${r.author}/${r.name}`,
+            }))
+          );
         } catch (error: any) {
           if (error.message === "Network response was not ok") {
             setError("Your network may be down. Please try again.");
@@ -62,7 +67,7 @@ export default function RepoList() {
           ))
         ) : (
           repos.map((repo) => (
-            <RepoCard key={repo.repo} {...repo} />
+            <RepoCard key={repo.name} {...repo} />
           ))
         )}
         </div>
