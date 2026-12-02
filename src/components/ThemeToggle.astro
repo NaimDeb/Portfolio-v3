@@ -5,21 +5,22 @@
 <!-- TODO : changer style légèrement -->
 
 <theme-toggle>
-<button class="block relative w-[3.5em] h-[2em]">
-  <input 
-    type="checkbox" 
-    class="opacity-0 w-0 h-0"
-  />
+<button
+  type="button"
+  class="group block relative w-[3.5em] h-[2em]"
+  aria-label="Mode sombre"
+  aria-pressed="false"
+>
   <span 
-    aria-pressed="false"
+    aria-hidden="true"
     class="absolute cursor-pointer inset-0 bg-background transition-all duration-400 rounded-[30px]
     before:absolute before:content-[''] before:h-[1.4em] before:w-[1.4em] before:rounded-[20px] 
     before:left-[0.3em] before:top-1/2 before:-translate-y-1/2
     before:bg-gradient-to-r before:from-[#ff0080] before:to-[#ff8c00] before:transition-all before:duration-400
-    aria-pressed:bg-foreground
-    aria-pressed:before:left-[calc(100%-1.7em)]
-    aria-pressed:before:bg-foreground
-    aria-pressed:before:shadow-[inset_-3px_-2px_5px_-2px_#8983f7,inset_-10px_-4px_0_0_#a3dafb]
+    group-aria-pressed:bg-foreground
+    group-aria-pressed:before:left-[calc(100%-1.7em)]
+    group-aria-pressed:before:bg-foreground
+    group-aria-pressed:before:shadow-[inset_-3px_-2px_5px_-2px_#8983f7,inset_-10px_-4px_0_0_#a3dafb]
     border"
   ></span>
 </button>
@@ -34,14 +35,13 @@
       super();
 
       const button = this.querySelector("button")!;
-      const span = button.querySelector("span")!;
 
        // check if prefers color scheme dark
       if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
         document.documentElement.classList.add(
           "dark"
         );
-        span.setAttribute("aria-pressed", String(true));
+        button.setAttribute("aria-pressed", String(true));
       }
 
       /** Set the theme to dark/light mode. */
@@ -49,7 +49,7 @@
         document.documentElement.classList[dark ? "add" : "remove"](
           "dark"
         );
-        span.setAttribute("aria-pressed", String(dark));
+        button.setAttribute("aria-pressed", String(dark));
       };
 
       // Toggle the theme when a user clicks the button.
