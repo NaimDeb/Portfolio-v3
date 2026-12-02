@@ -1,3 +1,17 @@
+---
+import Icon from "./ui/Icon/Icon.astro";
+
+const links = [
+  { label: "GitHub", href: "https://github.com/NaimDeb", icon: "github-logo" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/na%C3%AFm-debard-744043271/",
+    icon: "linkedin",
+  },
+  { label: "Mail", href: "mailto:naimdebard02@gmail.com", icon: "message" },
+] as const;
+---
+
 <section
   class="relative bg-background dark:bg-dark-background w-full text-center flex justify-center items-center px-4 py-20 sm:py-24"
   id="about"
@@ -9,13 +23,12 @@
       class=" border dark:border-dark-border h-[300px] w-[200px] bg-accent dark:bg-dark-accent rotate-6 p-4 perfect-shadow"
     >
       
-      <img
- 
-
+      <div
+        role="img"
+        aria-label="Photo de mon chat"
         class="w-full h-[calc(100%-50px)] bg-photo bg-cover"
- 
-
-      />
+      >
+      </div>
       <figcaption class="mt-2 text-sm text-balance dark:text-dark-balance">
         Mon chat
       </figcaption>
@@ -23,59 +36,32 @@
 
     <main class="flex flex-1 flex-col gap-3 items-center">
       <h2
-        class="w-full text-left text-4xl font-medium tracking-tighter text-pretty bg-clip-text text-transparent bg-gradient-to-br from-primary via-foreground to-foreground dark:from-dark-primary dark:via-dark-foreground dark:to-dark-foreground max-md:text-center dark:from-background dark:via-primary dark:to-primary"
+        class="w-full max-w-md text-left text-4xl font-medium tracking-tighter text-pretty bg-clip-text text-transparent bg-gradient-to-br from-primary via-foreground to-foreground max-md:text-center dark:from-background dark:via-primary dark:to-primary"
       >
         A propos de moi
       </h2>
       <p
-        class="w-full max-w-md text-left text-sm sm:text-normal md:text-lg font-normal text-balance dark:text-dark-balance max-md:text-center dark:text-background"
+        class="w-full max-w-md text-left text-sm sm:text-base md:text-lg font-normal text-balance max-md:text-center dark:text-background"
       >
         Développeur Web full stack. J'aime
         tout ce qui touche a l'informatique
       </p>
 
-      <nav class="flex max-lg:flex-col gap-3 items-center">
-        <a
-          href="mailto:naimdebard02@gmail.com"
-          target="_blank"
-          aria-label="mail"
-          rel="noopener noreferrer"
-          class="group relative w-fit flex justify-between items-center px-4 py-2 sm:px-6 sm:py-3 sm:text-lg font-medium text-background bg-primary rounded-full shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:bg-opacity-90 text-nowrap"
-        >
-          <span>Mail : naimdebard02@gmail.com</span>
-          <div
-            class="z-[-1] bg-gradient-to-b from-secondary/80 via-primary to-primary absolute inset-[2px] rounded-full border-t-2 border-secondary/50 blur-[1px] group-hover:blur-[2px] transition-all"
-          >
-          </div>
-        </a>
-      
-        <a
-          href="https://www.linkedin.com/in/na%C3%AFm-debard-744043271/"
-          target="_blank"
-          aria-label="Linkedin"
-          rel="noopener noreferrer"
-          class="group relative w-fit flex justify-between items-center gap-2 px-4 py-2 sm:px-6 sm:py-3 sm:text-lg font-medium text-background bg-primary rounded-full shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:bg-opacity-90"
-        >
-          <span>Linkedin</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 50 50"
-            aria-hidden="true"
-            class="transition-transform group-hover:scale-110"
-          >
-            <path
-              fill="currentColor"
-              d="M41,4H9C6.24,4,4,6.24,4,9v32c0,2.76,2.24,5,5,5h32c2.76,0,5-2.24,5-5V9C46,6.24,43.76,4,41,4z M17,20v19h-6V20H17z M11,14.47c0-1.4,1.2-2.47,3-2.47s2.93,1.07,3,2.47c0,1.4-1.12,2.53-3,2.53C12.2,17,11,15.87,11,14.47z M39,39h-6c0,0,0-9.26,0-10 c0-2-1-4-3.5-4.04h-0.08C27,24.96,26,27.02,26,29c0,0.91,0,10,0,10h-6V20h6v2.56c0,0,1.93-2.56,5.81-2.56 c3.97,0,7.19,2.73,7.19,8.26V39z"
+      <nav class="flex flex-wrap gap-3 w-full max-w-md justify-start max-md:justify-center">
+        {
+          links.map(({ label, href, icon }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              class="group flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 font-medium text-background bg-primary rounded-full shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-110"
             >
-            </path>
-          </svg>
-          <div
-            class="z-[-1] bg-gradient-to-b from-secondary/80 via-primary to-primary absolute inset-[2px] rounded-full border-t-2 border-secondary/50 blur-[1px] group-hover:blur-[2px] transition-all"
-          >
-          </div>
-        </a>
+              <Icon icon={icon} size="1.25em" class="transition-transform group-hover:scale-110" />
+              <span>{label}</span>
+            </a>
+          ))
+        }
       </nav>
     </main>
 
