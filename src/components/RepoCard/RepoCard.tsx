@@ -45,18 +45,14 @@ export default function RepoCard({
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!cardRef.current) return;
 
-    const windowWidth = window.innerWidth;
-    if (e.clientX + 400 > windowWidth) {
+    // Preview is 50vw wide, 16:9, centered on (x, y)
+    const w = window.innerWidth * 0.5;
+    const halfH = (w * 9) / 16 / 2;
+    const flip = e.clientX + w + 20 > window.innerWidth;
       setMousePos({
-        x: e.clientX - 195,
-        y: e.clientY - 190,
-      });
-    } else {
-      setMousePos({
-        x: e.clientX + 195,
-        y: e.clientY - 190,
-      });
-    }
+      x: e.clientX + (flip ? -1 : 1) * (w / 2 + 20),
+      y: Math.min(Math.max(e.clientY, halfH + 8), window.innerHeight - halfH - 8),
+    });
   };
 
   return (
